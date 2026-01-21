@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Inicio de sesión</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container card">
+    <h1 class="card-title">Inicio de sesión</h1>
+
+    <form method="POST" class="form-card">
+      <label class="lbl">Ingresa tu nombre</label>
+      <input class="inp" type="text" name="usuario" required>
+
+      <label class="lbl">Ingresa tu contraseña</label>
+      <input class="inp" type="password" name="clave" required>
+
+      <button class="btn-azul" type="submit">Verificar</button>
+    </form>
+
+    {% if mensaje %}
+      <div class="resultado">
+        <p>{{ mensaje }}</p>
+      </div>
+    {% endif %}
+  </div>
+</body>
+</html>

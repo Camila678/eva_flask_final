@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Cálculo de compras</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container card">
+    <h1 class="card-title">Calculo de compras</h1>
+
+    <form method="POST" class="form-card">
+      <label class="lbl">Ingresa tu nombre</label>
+      <input class="inp" type="text" name="nombre" required>
+
+      <label class="lbl">Ingresa tu edad</label>
+      <input class="inp" type="number" name="edad" required>
+
+      <label class="lbl">Ingresa la cantidad de tarros de pintura a comprar</label>
+      <input class="inp" type="number" name="cantidad" required>
+
+      <button class="btn-azul" type="submit">Calcular</button>
+    </form>
+
+    {% if resultado %}
+      <div class="resultado">
+        <p><b>Nombre del cliente:</b> {{ resultado.nombre }}</p>
+        <p><b>Total sin descuento:</b> ${{ resultado.total }}</p>
+        <p><b>El descuento es:</b> ${{ resultado.descuento }} ({{ resultado.porcentaje }}%)</p>
+        <p><b>El total a pagar es de:</b> ${{ resultado.total_final }}</p>
+      </div>
+    {% endif %}
+  </div>
+</body>
+</html>
